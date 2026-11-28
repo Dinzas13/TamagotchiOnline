@@ -1,0 +1,16 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+  <ellipse class="shadow" cx="100" cy="188" rx="62" ry="7" fill="#26331F" opacity=".16"/>
+  <g class="pet-body">
+    <ellipse cx="72" cy="176" rx="17" ry="9" fill="#E78C34"/><ellipse cx="128" cy="176" rx="17" ry="9" fill="#E78C34"/>
+        <path d="M156 148 C192 146 196 104 172 92" fill="none" stroke="#E78C34" stroke-width="13" stroke-linecap="round"/>
+        <path d="M50 92 L54 40 L92 68Z" fill="#FFB55E"/><path d="M150 92 L146 40 L108 68Z" fill="#FFB55E"/>
+        <path d="M60 78 L61 54 L80 68Z" fill="#FF8FA3" opacity=".6"/><path d="M140 78 L139 54 L120 68Z" fill="#FF8FA3" opacity=".6"/>
+    <ellipse cx="100" cy="118" rx="64" ry="56" fill="#FFB55E"/>
+    <ellipse cx="100" cy="142" rx="36" ry="26" fill="#FFE8C8" opacity=".8"/>
+    <circle cx="60" cy="130" r="9" fill="#FF8FA3" opacity=".5"/><circle cx="140" cy="130" r="9" fill="#FF8FA3" opacity=".5"/>
+    <g class="eyes"><path d="M68 112 Q78 121 88 112" fill="none" stroke="#26331F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 112 Q122 121 132 112" fill="none" stroke="#26331F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g class="mouth"><path d="M94 132 Q100 137 106 132" fill="none" stroke="#26331F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <path d="M52 128 L30 122" stroke="#26331F" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".55"/><path d="M52 136 L30 140" stroke="#26331F" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".55"/><path d="M148 128 L170 122" stroke="#26331F" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".55"/><path d="M148 136 L170 140" stroke="#26331F" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".55"/>
+  </g>
+  <g class="extras"><text class="zzz z1" x="150" y="76" font-size="22" font-family="Silkscreen, monospace" font-weight="700" fill="#26331F">Z</text><text class="zzz z2" x="166" y="54" font-size="16" font-family="Silkscreen, monospace" font-weight="700" fill="#26331F">z</text><text class="zzz z3" x="178" y="36" font-size="12" font-family="Silkscreen, monospace" font-weight="700" fill="#26331F">z</text></g>
+</svg>

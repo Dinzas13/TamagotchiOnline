@@ -1,0 +1,44 @@
+@base = http://localhost:3000/api
+@token = COLE_O_TOKEN_AQUI
+
+### Cadastro
+POST {{base}}/auth/cadastro
+Content-Type: application/json
+
+{ "email": "voce@exemplo.com", "senha": "minhasenha123" }
+
+### Login
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "voce@exemplo.com", "senha": "minhasenha123" }
+
+### Quem sou eu
+GET {{base}}/auth/eu
+Authorization: Bearer {{token}}
+
+### Adotar
+POST {{base}}/pets
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "name": "Rex", "species": "dino" }  // gotinha | gatinho | dino
+
+### Ver bichinho
+GET {{base}}/pets/me
+Authorization: Bearer {{token}}
+
+### Alimentar (food: maca | refeicao | bolo) — tambem: play, sleep, wake
+POST {{base}}/pets/me/feed
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "food": "bolo" }
+
+### Sair
+POST {{base}}/auth/logout
+Authorization: Bearer {{token}}
+
+### Diario
+GET {{base}}/pets/me/events
+Authorization: Bearer {{token}}

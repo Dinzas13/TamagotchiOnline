@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#5547D6" />
+  <title>Tama Online - seu pet virtual</title>
+  <meta name="description" content="Cuide do seu pet virtual: alimente, brinque no parque e coloque para dormir. Seu jogo fica salvo na nuvem." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="visual/aparencia.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🥚%3C/text%3E%3C/svg%3E" />
+</head>
+<body data-controles="nao">
+  <div class="app">
+
+    <!-- Perfil (aparece quando há login neste aparelho) -->
+    <header class="topo">
+      <div class="perfil-area" id="perfil-area" hidden>
+        <button class="perfil" id="perfil" type="button" aria-haspopup="true" aria-expanded="false">
+          <span class="perfil-inicial" id="perfil-inicial" aria-hidden="true">?</span>
+          <span class="perfil-email" id="perfil-email"></span>
+        </button>
+        <div class="perfil-menu" id="perfil-menu" role="menu" hidden>
+          <p class="perfil-menu-titulo">Conta vinculada</p>
+          <p class="perfil-menu-email" id="perfil-menu-email"></p>
+          <button class="btn-sair" id="btn-sair" type="button" role="menuitem">Sair da conta</button>
+        </div>
+      </div>
+      <span class="conexao" id="conexao" role="status" hidden><span class="led" id="led"></span><span id="led-texto"></span></span>
+    </header>
+
+    <main class="palco">
+
+      <!-- Carregando -->
+      <section class="tela" id="tela-carregando" aria-live="polite">
+        <div class="carregando"><span class="ovo-balanco" aria-hidden="true">🥚</span><p id="carregando-texto">Carregando…</p></div>
+      </section>
+
+      <!-- Menu -->
+      <section class="tela" id="tela-menu" hidden>
+        <div class="painel painel-menu">
+          <div class="mascote" id="mascote" aria-hidden="true"></div>
+          <h1 class="logo">Tama<br />Online</h1>
+          <p class="sub">Seu pet virtual, salvo na nuvem.</p>
+          <nav class="menu-botoes" aria-label="Menu principal">
+            <button class="btn btn-principal" id="m-jogar" type="button">▶ Jogar</button>
+            <button class="btn btn-secundario" id="m-config" type="button">⚙ Configurações</button>
+            <button class="btn btn-secundario" id="m-creditos" type="button">★ Créditos</button>
+          </nav>
+        </div>
+      </section>
+
+      <!-- Login / cadastro -->
+      <section class="tela" id="tela-login" hidden>
+        <div class="painel">
+          <h2 class="titulo">Entrar para jogar</h2>
+          <p class="ajuda">Use um e-mail real: assim seu pet fica salvo e você joga em qualquer aparelho.</p>
+          <div class="abas" role="tablist" aria-label="Entrar ou criar conta">
+            <button class="aba ativa" id="aba-entrar" type="button" role="tab" aria-selected="true">Já tenho conta</button>
+            <button class="aba" id="aba-criar" type="button" role="tab" aria-selected="false">Criar conta</button>
+          </div>
+          <form id="form-login" novalidate>
+            <label class="campo"><span>E-mail</span>
+              <input id="l-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="voce@exemplo.com" required />
+            </label>
+            <label class="campo"><span>Senha</span>
+              <span class="campo-senha">
+                <input id="l-senha" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="Sua senha" required />
+                <button class="olho" id="l-olho" type="button" aria-label="Mostrar senha" aria-pressed="false">👁</button>
+              </span>
+            </label>
+            <p class="dica-senha" id="l-dica" hidden>Mínimo de 8 caracteres.</p>
+            <p class="erro" id="l-erro" role="alert"></p>
+            <button class="btn btn-principal" id="l-enviar" type="submit">Entrar</button>
+          </form>
+          <button class="link-btn" id="l-voltar" type="button">← Voltar ao menu</button>
+        </div>
+      </section>
+
+      <!-- Adoção -->
+      <section class="tela" id="tela-adocao" hidden>
+        <div class="painel">
+          <h2 class="titulo">Um ovo apareceu!</h2>
+          <form id="form-adocao" autocomplete="off">
+            <fieldset class="especies">
+              <legend>Quem vai chocar?</legend>
+              <div class="especies-grade" id="especies-grade"></div>
+            </fieldset>
+            <label class="campo"><span>Nome do pet</span>
+              <input id="a-nome" name="name" type="text" maxlength="20" placeholder="Ex.: Mochi" required />
+            </label>
+            <p class="erro" id="a-erro" role="alert"></p>
+            <button class="btn btn-principal" id="a-enviar" type="submit">Chocar o ovo</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Jogo -->
+      <section class="tela" id="tela-jogo" hidden>
+        <div class="aparelho">
+          <header class="hud">
+            <div class="hud-linha">
+              <h2 class="pet-nome" id="pet-nome">-</h2>
+              <span class="pet-idade" id="pet-idade"></span>
+              <button class="icone" id="j-config" type="button" aria-label="Configurações">⚙</button>
+              <button class="icone" id="j-menu" type="button" aria-label="Voltar ao menu">☰</button>
+            </div>
+            <div class="barras">
+              <div class="barra" data-stat="hunger"><span class="barra-rotulo"><span aria-hidden="true">🍙</span> Fome</span><div class="trilho" role="progressbar" aria-label="Fome (cheio é bom)" aria-valuemin="0" aria-valuemax="100"><div class="enchimento"></div></div><span class="barra-valor">0</span></div>
+              <div class="barra" data-stat="sleep"><span class="barra-rotulo"><span aria-hidden="true">🌙</span> Sono</span><div class="trilho" role="progressbar" aria-label="Sono (cheio é descansado)" aria-valuemin="0" aria-valuemax="100"><div class="enchimento"></div></div><span class="barra-valor">0</span></div>
+              <div class="barra" data-stat="happiness"><span class="barra-rotulo"><span aria-hidden="true">💛</span> Humor</span><div class="trilho" role="progressbar" aria-label="Felicidade" aria-valuemin="0" aria-valuemax="100"><div class="enchimento"></div></div><span class="barra-valor">0</span></div>
+            </div>
+          </header>
+
+          <div class="comodo-nome" id="comodo-nome" aria-live="polite"></div>
+          <div class="mundo-caixa"><div class="mundo" id="mundo"></div></div>
+          <p class="fala" id="fala" aria-live="polite"></p>
+          <p class="dica" id="dica"></p>
+          <p class="refeicao" id="refeicao"></p>
+
+          <div class="comandos">
+            <div class="dpad" id="dpad" aria-label="Controles de movimento">
+              <button type="button" data-d="c" aria-label="Para cima">▲</button>
+              <button type="button" data-d="e" aria-label="Para a esquerda">◀</button>
+              <button type="button" data-d="b" aria-label="Para baixo">▼</button>
+              <button type="button" data-d="d" aria-label="Para a direita">▶</button>
+            </div>
+            <div class="acoes">
+              <button class="acao" id="b-alimentar" type="button"><span class="acao-icone" aria-hidden="true">🍽️</span><span class="acao-texto">Comer</span></button>
+              <button class="acao" id="b-brincar" type="button"><span class="acao-icone" aria-hidden="true">⚽</span><span class="acao-texto">Brincar</span></button>
+              <button class="acao" id="b-dormir" type="button"><span class="acao-icone" aria-hidden="true">🛏️</span><span class="acao-texto">Dormir</span></button>
+            </div>
+          </div>
+        </div>
+
+        <details class="diario" id="diario">
+          <summary id="diario-titulo">Diário</summary>
+          <ul id="diario-lista"></ul>
+        </details>
+      </section>
+
+      <!-- Configurações -->
+      <section class="tela" id="tela-config" hidden>
+        <div class="painel">
+          <h2 class="titulo">Configurações</h2>
+          <label class="opcao"><input type="checkbox" id="c-som" /><span><b>Sons</b><small>Efeitos ao comer, brincar e dormir.</small></span></label>
+          <label class="opcao"><input type="checkbox" id="c-reduzir" /><span><b>Reduzir animações</b><small>Menos movimento na tela.</small></span></label>
+          <label class="opcao opcao-select"><span><b>Botões de direção na tela</b><small>Para jogar no celular sem teclado.</small></span>
+            <select id="c-controles"><option value="auto">Automático</option><option value="sempre">Sempre mostrar</option><option value="nunca">Esconder</option></select>
+          </label>
+          <p class="ajuda">No computador, ande com as <b>setas</b> (ou WASD). No celular, toque na tela ou use os botões.</p>
+          <div class="zona-perigo" id="c-conta" hidden>
+            <button class="btn btn-secundario" id="c-sair" type="button">Sair da conta</button>
+            <button class="btn btn-perigo" id="c-apagar" type="button">Adotar outro pet (apaga o atual)</button>
+          </div>
+          <button class="btn btn-principal" id="c-voltar" type="button">Voltar</button>
+        </div>
+      </section>
+
+      <!-- Créditos -->
+      <section class="tela" id="tela-creditos" hidden>
+        <div class="painel">
+          <h2 class="titulo">Créditos</h2>
+          <dl class="creditos" id="creditos-lista"></dl>
+          <button class="btn btn-principal" id="cr-voltar" type="button">Voltar</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+  <script type="module" src="pecas/palco.js"></script>
+</body>
+</html>

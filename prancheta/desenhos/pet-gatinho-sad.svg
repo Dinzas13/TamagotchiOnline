@@ -1,0 +1,16 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+  <ellipse class="shadow" cx="100" cy="188" rx="62" ry="7" fill="#26331F" opacity=".16"/>
+  <g class="pet-body">
+    <ellipse cx="72" cy="176" rx="17" ry="9" fill="#E78C34"/><ellipse cx="128" cy="176" rx="17" ry="9" fill="#E78C34"/>
+        <path d="M156 148 C192 146 196 104 172 92" fill="none" stroke="#E78C34" stroke-width="13" stroke-linecap="round"/>
+        <path d="M50 92 L54 40 L92 68Z" fill="#FFB55E"/><path d="M150 92 L146 40 L108 68Z" fill="#FFB55E"/>
+        <path d="M60 78 L61 54 L80 68Z" fill="#FF8FA3" opacity=".6"/><path d="M140 78 L139 54 L120 68Z" fill="#FF8FA3" opacity=".6"/>
+    <ellipse cx="100" cy="118" rx="64" ry="56" fill="#FFB55E"/>
+    <ellipse cx="100" cy="142" rx="36" ry="26" fill="#FFE8C8" opacity=".8"/>
+    <circle cx="60" cy="130" r="9" fill="#FF8FA3" opacity=".5"/><circle cx="140" cy="130" r="9" fill="#FF8FA3" opacity=".5"/>
+    <g class="eyes"><circle cx="78" cy="114" r="7" fill="#26331F"/><circle cx="75.55" cy="111.34" r="2.3800000000000003" fill="#fff"/><circle cx="122" cy="114" r="7" fill="#26331F"/><circle cx="119.55" cy="111.34" r="2.3800000000000003" fill="#fff"/><path d="M68 104 L88 96" fill="none" stroke="#26331F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 96 L132 104" fill="none" stroke="#26331F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g class="mouth"><path d="M89 140 Q100 128 111 140" fill="none" stroke="#26331F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <path d="M52 128 L30 122" stroke="#26331F" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".55"/><path d="M52 136 L30 140" stroke="#26331F" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".55"/><path d="M148 128 L170 122" stroke="#26331F" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".55"/><path d="M148 136 L170 140" stroke="#26331F" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".55"/>
+  </g>
+  <g class="extras"><path class="tear" d="M70 128 C66 136 66 142 71 142 C76 142 76 136 70 128Z" fill="#8ED0FF"/></g>
+</svg>

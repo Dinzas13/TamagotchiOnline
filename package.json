@@ -1,0 +1,13 @@
+{
+  "name": "tamagotchi-online",
+  "private": true,
+  "description": "Atalhos na raiz: o servidor fica em nucleo/ e o site em vitrine/",
+  "scripts": {
+    "instalar": "npm --prefix nucleo install",
+    "start": "npm --prefix nucleo start",
+    "dev": "npm --prefix nucleo run dev",
+    "banco:criar": "npm --prefix nucleo run banco:criar",
+    "banco:ver": "npm --prefix nucleo run banco:ver",
+    "test": "npm --prefix nucleo test"
+  }
+}

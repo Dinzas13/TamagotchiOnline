@@ -1,5 +1,3 @@
-// Palco: controla as telas (menu, login, adoção, jogo, configurações, créditos),
-// conversa com a API (ponte.js) e comanda o mundo (mundo.js).
 import { Api } from './ponte.js';
 import { CONFIG } from './ajustes.js';
 import { PetArt } from './desenhos.js';
@@ -25,7 +23,6 @@ const estado = { tela: 'carregando', anterior: 'menu', pet: null, ocupado: false
 let tAviso;
 let ultimoErroDeRede = false;
 
-// ---------- utilidades ----------
 function aviso(texto, erro = false) {
   const el = $('aviso');
   el.textContent = texto;

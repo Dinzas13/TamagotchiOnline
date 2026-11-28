@@ -1,5 +1,3 @@
-// APAGA as tabelas do jogo no Neon. Use ao mudar o formato das tabelas:
-//   npm run banco:zerar -- --confirmar   e depois   npm run banco:criar
 import pg from 'pg';
 import { DATABASE_URL } from '../src/config/ambiente.js';
 

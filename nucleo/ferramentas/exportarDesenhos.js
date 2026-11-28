@@ -1,4 +1,3 @@
-// Gera um .svg para cada espécie x humor em prancheta/desenhos/ (para arrastar ao Figma).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
